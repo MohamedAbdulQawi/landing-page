@@ -1,0 +1,2215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOIR — براند ملابس</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Tajawal:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --deep: #111111;
+    --charcoal: #1e1e1e;
+    --smoke: #2a2a2a;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --cream: #f5f0e8;
+    --ivory: #faf8f3;
+    --white: #ffffff;
+    --gray: #888888;
+    --light-gray: #cccccc;
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'Tajawal', sans-serif;
+    --font-italic: 'Cormorant Garamond', serif;
+    --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--cream);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* ─── CURSOR ─── */
+  .cursor {
+    position: fixed;
+    width: 10px; height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width 0.2s, height 0.2s, background 0.2s;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: all 0.12s ease;
+    opacity: 0.6;
+  }
+  body:hover .cursor { opacity: 1; }
+
+  /* ─── SCROLL BAR ─── */
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); }
+
+  /* ─── PAGES ─── */
+  .page { display: none; min-height: 100vh; }
+  .page.active { display: block; }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 24px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(to bottom, rgba(10,10,10,0.95), transparent);
+    backdrop-filter: blur(2px);
+  }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 12px;
+    color: var(--cream);
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-logo:hover { letter-spacing: 16px; }
+
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+  .nav-links li a {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--light-gray);
+    text-decoration: none;
+    transition: var(--transition);
+    position: relative;
+    cursor: pointer;
+  }
+  .nav-links li a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--gold);
+    transition: var(--transition);
+  }
+  .nav-links li a:hover,
+  .nav-links li a.active { color: var(--gold); }
+  .nav-links li a:hover::after,
+  .nav-links li a.active::after { width: 100%; }
+
+  .nav-cta {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--black);
+    background: var(--gold);
+    border: none;
+    padding: 12px 28px;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-weight: 700;
+    transition: var(--transition);
+  }
+  .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* ─── HAMBURGER ─── */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    cursor: pointer;
+    padding: 4px;
+  }
+  .hamburger span {
+    display: block;
+    width: 28px; height: 1px;
+    background: var(--cream);
+    transition: var(--transition);
+  }
+
+  /* ─── MOBILE MENU ─── */
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: var(--deep);
+    z-index: 999;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: var(--font-display);
+    font-size: 36px;
+    color: var(--cream);
+    text-decoration: none;
+    letter-spacing: 6px;
+    transition: var(--transition);
+    cursor: pointer;
+  }
+  .mobile-menu a:hover { color: var(--gold); }
+  .mobile-close {
+    position: absolute;
+    top: 28px; left: 48px;
+    font-size: 32px;
+    color: var(--gray);
+    cursor: pointer;
+    background: none;
+    border: none;
+  }
+
+  /* ══════════════════════════════════
+     HOME PAGE
+  ══════════════════════════════════ */
+
+  /* ─── HERO ─── */
+  .hero {
+    height: 100vh;
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 64px 80px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.3s forwards;
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(56px, 6vw, 96px);
+    font-weight: 900;
+    line-height: 0.9;
+    color: var(--ivory);
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.5s forwards;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+    font-weight: 300;
+    font-family: var(--font-italic);
+  }
+
+  .hero-sub {
+    font-size: 15px;
+    color: var(--gray);
+    line-height: 1.8;
+    max-width: 360px;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.7s forwards;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.9s forwards;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--gold);
+    color: var(--black);
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 18px 40px;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateX(-4px); }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: transparent;
+    color: var(--cream);
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 18px 32px;
+    border: 1px solid rgba(255,255,255,0.2);
+    cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-img-wrap {
+    width: 100%; height: 100%;
+    position: relative;
+  }
+
+  .hero-img-wrap img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: brightness(0.7) contrast(1.1);
+    transform: scale(1.05);
+    animation: zoomOut 8s ease forwards;
+  }
+
+  .hero-img-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, var(--black) 0%, transparent 30%);
+  }
+
+  .hero-number {
+    position: absolute;
+    bottom: 80px;
+    right: 48px;
+    font-family: var(--font-display);
+    font-size: 180px;
+    font-weight: 900;
+    color: rgba(201,168,76,0.08);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    z-index: 10;
+    opacity: 0;
+    animation: fadeIn 1s ease 1.5s forwards;
+  }
+  .hero-scroll span {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--gray);
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+  }
+  .hero-scroll-line {
+    width: 1px; height: 60px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+
+  /* ─── MARQUEE ─── */
+  .marquee-wrap {
+    background: var(--gold);
+    padding: 14px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .marquee {
+    display: inline-flex;
+    gap: 0;
+    animation: marquee 18s linear infinite;
+  }
+  .marquee span {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--black);
+    padding: 0 40px;
+  }
+  .marquee .dot { color: rgba(0,0,0,0.3); }
+
+  /* ─── FEATURED PRODUCTS ─── */
+  .section {
+    padding: 120px 64px;
+  }
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 64px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 4vw, 60px);
+    font-weight: 700;
+    color: var(--ivory);
+    line-height: 1.1;
+  }
+  .section-title em {
+    font-style: italic;
+    font-weight: 300;
+    font-family: var(--font-italic);
+    color: var(--gold);
+  }
+
+  .view-all {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gray);
+    text-decoration: none;
+    border-bottom: 1px solid var(--smoke);
+    padding-bottom: 4px;
+    transition: var(--transition);
+    cursor: pointer;
+  }
+  .view-all:hover { color: var(--gold); border-color: var(--gold); }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .product-card {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    background: var(--charcoal);
+  }
+
+  .product-card:first-child {
+    grid-row: span 2;
+  }
+
+  .product-img {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    display: block;
+    background: var(--smoke);
+  }
+
+  .product-card:first-child .product-img {
+    height: 100%;
+    aspect-ratio: unset;
+  }
+
+  .product-card:hover .product-img { transform: scale(1.06); }
+
+  .product-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 50%);
+    opacity: 0;
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 32px;
+  }
+  .product-card:hover .product-overlay { opacity: 1; }
+
+  .product-name {
+    font-family: var(--font-display);
+    font-size: 22px;
+    color: var(--ivory);
+    margin-bottom: 4px;
+  }
+  .product-price {
+    font-size: 14px;
+    color: var(--gold);
+    letter-spacing: 2px;
+  }
+  .product-badge {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: var(--gold);
+    color: var(--black);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+  }
+
+  /* Placeholder product images using CSS */
+  .product-placeholder {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 80px;
+    color: rgba(201,168,76,0.15);
+    background: var(--charcoal);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .product-placeholder::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--smoke) 0%, var(--charcoal) 100%);
+  }
+
+  .product-placeholder::after {
+    content: attr(data-icon);
+    position: relative;
+    z-index: 1;
+    opacity: 0.3;
+  }
+
+  /* ─── ABOUT SNIPPET ─── */
+  .about-section {
+    padding: 120px 64px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 120px;
+    align-items: center;
+    background: var(--deep);
+  }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .about-img-main {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    background: var(--charcoal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 120px;
+    color: rgba(201,168,76,0.1);
+    position: relative;
+  }
+
+  .about-img-accent {
+    position: absolute;
+    bottom: -40px;
+    left: -40px;
+    width: 55%;
+    aspect-ratio: 1;
+    background: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--black);
+    letter-spacing: 4px;
+  }
+
+  .about-content {}
+  
+  .about-quote {
+    font-family: var(--font-italic);
+    font-size: clamp(28px, 3vw, 46px);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--ivory);
+    line-height: 1.4;
+    margin-bottom: 32px;
+    border-right: 3px solid var(--gold);
+    padding-right: 24px;
+  }
+
+  .about-text {
+    font-size: 15px;
+    color: var(--gray);
+    line-height: 2;
+    margin-bottom: 48px;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-bottom: 48px;
+  }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 42px;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-label {
+    font-size: 11px;
+    color: var(--gray);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* ─── COLLECTIONS STRIP ─── */
+  .collections-strip {
+    padding: 0 64px 120px;
+  }
+
+  .collections-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+  }
+
+  .collection-item {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    aspect-ratio: 2/3;
+    background: var(--charcoal);
+  }
+
+  .collection-item img,
+  .collection-thumb {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .collection-item:hover .collection-thumb { transform: scale(1.08); }
+
+  .collection-info {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 24px;
+    background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 100%);
+  }
+  .collection-name {
+    font-family: var(--font-display);
+    font-size: 18px;
+    color: var(--ivory);
+    margin-bottom: 4px;
+  }
+  .collection-count {
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 2px;
+  }
+
+  /* ─── NEWSLETTER ─── */
+  .newsletter {
+    background: var(--charcoal);
+    margin: 0 64px 120px;
+    padding: 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .newsletter::before {
+    content: 'NOIR';
+    position: absolute;
+    font-family: var(--font-display);
+    font-size: 200px;
+    font-weight: 900;
+    color: rgba(201,168,76,0.04);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .newsletter-title {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 4vw, 56px);
+    color: var(--ivory);
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .newsletter-sub {
+    font-size: 15px;
+    color: var(--gray);
+    margin-bottom: 40px;
+    position: relative;
+  }
+  .newsletter-form {
+    display: flex;
+    gap: 0;
+    max-width: 480px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .newsletter-input {
+    flex: 1;
+    background: var(--smoke);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-left: none;
+    color: var(--cream);
+    padding: 18px 24px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    outline: none;
+    transition: var(--transition);
+    direction: rtl;
+  }
+  .newsletter-input::placeholder { color: var(--gray); }
+  .newsletter-input:focus { border-color: var(--gold); }
+  .newsletter-btn {
+    background: var(--gold);
+    border: none;
+    color: var(--black);
+    padding: 18px 32px;
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: var(--transition);
+    white-space: nowrap;
+  }
+  .newsletter-btn:hover { background: var(--gold-light); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--deep);
+    border-top: 1px solid var(--smoke);
+    padding: 80px 64px 40px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 64px;
+    margin-bottom: 64px;
+  }
+  .footer-brand-name {
+    font-family: var(--font-display);
+    font-size: 40px;
+    font-weight: 900;
+    letter-spacing: 8px;
+    color: var(--cream);
+    margin-bottom: 20px;
+  }
+  .footer-brand-name span { color: var(--gold); }
+  .footer-tagline {
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.8;
+    margin-bottom: 32px;
+  }
+  .social-links { display: flex; gap: 16px; flex-wrap: wrap; }
+  .social-link {
+    width: 40px; height: 40px;
+    border: 1px solid var(--smoke);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gray);
+    text-decoration: none;
+    font-size: 14px;
+    transition: var(--transition);
+    cursor: pointer;
+  }
+  .social-link:hover { border-color: var(--gold); color: var(--gold); }
+  .footer-col-title {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--cream);
+    margin-bottom: 24px;
+    font-weight: 700;
+  }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .footer-links li a {
+    font-size: 14px;
+    color: var(--gray);
+    text-decoration: none;
+    transition: var(--transition);
+    cursor: pointer;
+  }
+  .footer-links li a:hover { color: var(--gold); padding-right: 8px; }
+  .footer-bottom {
+    border-top: 1px solid var(--smoke);
+    padding-top: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-copy {
+    font-size: 12px;
+    color: var(--gray);
+    letter-spacing: 1px;
+  }
+
+  /* ══════════════════════════════════
+     PRODUCTS PAGE
+  ══════════════════════════════════ */
+
+  .page-hero {
+    height: 45vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding-bottom: 60px;
+    position: relative;
+    overflow: hidden;
+    background: var(--deep);
+  }
+  .page-hero::before {
+    content: attr(data-title);
+    position: absolute;
+    font-family: var(--font-display);
+    font-size: clamp(120px, 20vw, 240px);
+    font-weight: 900;
+    color: rgba(201,168,76,0.05);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .page-hero-label {
+    font-size: 11px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .page-hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(48px, 6vw, 96px);
+    font-weight: 900;
+    color: var(--ivory);
+    position: relative;
+    text-align: center;
+  }
+
+  /* ─── FILTER BAR ─── */
+  .filter-bar {
+    padding: 40px 64px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--smoke);
+  }
+  .filters { display: flex; gap: 8px; }
+  .filter-btn {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray);
+    background: none;
+    border: 1px solid var(--smoke);
+    padding: 10px 24px;
+    cursor: pointer;
+    font-family: var(--font-body);
+    transition: var(--transition);
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--gold);
+    color: var(--black);
+    border-color: var(--gold);
+  }
+  .products-count {
+    font-size: 12px;
+    color: var(--gray);
+    letter-spacing: 2px;
+  }
+
+  /* ─── FULL PRODUCTS GRID ─── */
+  .products-full {
+    padding: 64px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .product-full-card {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    background: var(--charcoal);
+    transition: var(--transition);
+  }
+
+  .product-full-card:hover { transform: translateY(-4px); }
+
+  .prod-img-wrap {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 3/4;
+  }
+
+  .prod-thumb {
+    width: 100%; height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 100px;
+    background: var(--charcoal);
+    position: relative;
+    transition: transform 0.6s ease;
+  }
+
+  .product-full-card:hover .prod-thumb { transform: scale(1.04); }
+
+  .prod-thumb::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, var(--smoke) 0%, var(--charcoal) 100%);
+  }
+
+  .prod-thumb span {
+    position: relative;
+    z-index: 1;
+    opacity: 0.25;
+  }
+
+  .prod-quick {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: var(--gold);
+    color: var(--black);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 16px;
+    text-align: center;
+    transform: translateY(100%);
+    transition: var(--transition);
+    cursor: pointer;
+    border: none;
+    font-family: var(--font-body);
+    width: 100%;
+  }
+  .product-full-card:hover .prod-quick { transform: translateY(0); }
+
+  .prod-info {
+    padding: 20px 24px;
+    background: var(--charcoal);
+  }
+  .prod-cat {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .prod-name {
+    font-family: var(--font-display);
+    font-size: 18px;
+    color: var(--ivory);
+    margin-bottom: 4px;
+  }
+  .prod-desc {
+    font-size: 12px;
+    color: var(--gray);
+    margin-bottom: 12px;
+    line-height: 1.6;
+  }
+  .prod-price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .prod-price { font-size: 18px; color: var(--gold); font-weight: 700; }
+  .prod-old { font-size: 13px; color: var(--gray); text-decoration: line-through; }
+  .prod-wishlist {
+    background: none;
+    border: 1px solid var(--smoke);
+    color: var(--gray);
+    width: 36px; height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 16px;
+  }
+  .prod-wishlist:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ══════════════════════════════════
+     ABOUT PAGE
+  ══════════════════════════════════ */
+
+  .about-page { background: var(--black); }
+
+  .about-story {
+    padding: 100px 64px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .story-visual {
+    position: relative;
+    padding-top: 60px;
+  }
+
+  .story-main-img {
+    width: 100%;
+    aspect-ratio: 4/5;
+    background: var(--charcoal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 140px;
+    color: rgba(201,168,76,0.1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .story-main-img::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, var(--smoke) 0%, #1a1a1a 100%);
+  }
+  
+  .story-main-img span { position: relative; z-index: 1; opacity: 0.25; }
+
+  .story-accent-box {
+    position: absolute;
+    top: 0; right: -40px;
+    width: 45%;
+    aspect-ratio: 1;
+    background: var(--gold);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+  }
+  .story-accent-box .big-num {
+    font-family: var(--font-display);
+    font-size: 60px;
+    font-weight: 900;
+    color: var(--black);
+    line-height: 1;
+  }
+  .story-accent-box .big-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(0,0,0,0.6);
+    margin-top: 8px;
+  }
+
+  .story-content { padding-top: 80px; }
+
+  .story-tagline {
+    font-family: var(--font-italic);
+    font-size: clamp(32px, 3.5vw, 56px);
+    font-style: italic;
+    font-weight: 300;
+    color: var(--ivory);
+    line-height: 1.3;
+    margin-bottom: 40px;
+  }
+
+  .story-body {
+    font-size: 15px;
+    color: var(--gray);
+    line-height: 2;
+    margin-bottom: 32px;
+  }
+
+  .story-values {
+    margin-top: 64px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+
+  .value-card {
+    background: var(--charcoal);
+    padding: 40px 32px;
+    border-bottom: 2px solid transparent;
+    transition: var(--transition);
+  }
+  .value-card:hover { border-bottom-color: var(--gold); }
+  .value-icon {
+    font-size: 32px;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .value-title {
+    font-family: var(--font-display);
+    font-size: 22px;
+    color: var(--ivory);
+    margin-bottom: 8px;
+  }
+  .value-desc { font-size: 13px; color: var(--gray); line-height: 1.8; }
+
+  /* ─── TEAM ─── */
+  .team-section {
+    padding: 100px 64px;
+    background: var(--deep);
+  }
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 64px;
+  }
+  .team-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--charcoal);
+  }
+  .team-photo {
+    aspect-ratio: 3/4;
+    background: var(--smoke);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .team-photo::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.9) 100%);
+  }
+  .team-photo span { position: relative; z-index: 1; opacity: 0.3; }
+  .team-info {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 24px;
+  }
+  .team-name {
+    font-family: var(--font-display);
+    font-size: 20px;
+    color: var(--ivory);
+    margin-bottom: 4px;
+  }
+  .team-role { font-size: 11px; color: var(--gold); letter-spacing: 3px; text-transform: uppercase; }
+
+  /* ══════════════════════════════════
+     CONTACT PAGE
+  ══════════════════════════════════ */
+  .contact-page { background: var(--black); }
+
+  .contact-layout {
+    padding: 100px 64px;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 80px;
+  }
+
+  .contact-info {}
+  .contact-intro {
+    font-family: var(--font-italic);
+    font-size: clamp(28px, 3vw, 48px);
+    font-style: italic;
+    font-weight: 300;
+    color: var(--ivory);
+    line-height: 1.3;
+    margin-bottom: 40px;
+  }
+  .contact-desc {
+    font-size: 15px;
+    color: var(--gray);
+    line-height: 2;
+    margin-bottom: 56px;
+  }
+  .contact-items { display: flex; flex-direction: column; gap: 32px; }
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--smoke);
+  }
+  .contact-item:last-child { border-bottom: none; }
+  .contact-icon {
+    width: 48px; height: 48px;
+    background: var(--charcoal);
+    border: 1px solid var(--smoke);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+    transition: var(--transition);
+  }
+  .contact-item:hover .contact-icon { background: var(--gold); border-color: var(--gold); }
+  .contact-item-title {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .contact-item-val {
+    font-size: 16px;
+    color: var(--cream);
+    line-height: 1.6;
+  }
+
+  /* ─── WHATSAPP ─── */
+  .whatsapp-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    background: #25D366;
+    color: white;
+    border: none;
+    padding: 20px 40px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    margin-top: 40px;
+    transition: var(--transition);
+    width: 100%;
+    justify-content: center;
+  }
+  .whatsapp-btn:hover { background: #20c45a; transform: translateY(-2px); }
+  .whatsapp-btn svg { width: 24px; height: 24px; }
+
+  /* ─── CONTACT FORM ─── */
+  .contact-form-wrap {}
+  .contact-form-title {
+    font-family: var(--font-display);
+    font-size: 32px;
+    color: var(--ivory);
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--smoke);
+  }
+  .form-group {
+    margin-bottom: 24px;
+  }
+  .form-label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-bottom: 10px;
+  }
+  .form-input, .form-textarea, .form-select {
+    width: 100%;
+    background: var(--charcoal);
+    border: 1px solid var(--smoke);
+    color: var(--cream);
+    padding: 16px 20px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    outline: none;
+    transition: var(--transition);
+    direction: rtl;
+    appearance: none;
+  }
+  .form-input::placeholder, .form-textarea::placeholder { color: var(--gray); }
+  .form-input:focus, .form-textarea:focus { border-color: var(--gold); background: var(--smoke); }
+  .form-textarea { height: 140px; resize: none; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-submit {
+    width: 100%;
+    background: var(--gold);
+    border: none;
+    color: var(--black);
+    padding: 20px;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-top: 8px;
+  }
+  .form-submit:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  /* ─── SUCCESS MESSAGE ─── */
+  .success-msg {
+    display: none;
+    background: var(--charcoal);
+    border: 1px solid var(--gold);
+    padding: 24px;
+    text-align: center;
+    color: var(--gold);
+    font-size: 14px;
+    letter-spacing: 2px;
+    margin-top: 16px;
+  }
+
+  /* ─── FLOAT WHATSAPP ─── */
+  .float-wa {
+    position: fixed;
+    bottom: 40px;
+    left: 40px;
+    width: 60px; height: 60px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 500;
+    box-shadow: 0 8px 32px rgba(37,211,102,0.4);
+    transition: var(--transition);
+    text-decoration: none;
+    animation: pulse-wa 2.5s ease-in-out infinite;
+  }
+  .float-wa:hover { transform: scale(1.1); box-shadow: 0 12px 40px rgba(37,211,102,0.6); }
+  .float-wa svg { width: 30px; height: 30px; }
+
+  /* ═══════════════════════════════
+     ANIMATIONS
+  ═══════════════════════════════ */
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes zoomOut {
+    from { transform: scale(1.08); }
+    to { transform: scale(1); }
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @keyframes scrollLine {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+
+  @keyframes pulse-wa {
+    0%, 100% { box-shadow: 0 8px 32px rgba(37,211,102,0.4); }
+    50% { box-shadow: 0 8px 48px rgba(37,211,102,0.7); }
+  }
+
+  /* ─── REVEAL ANIMATION ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ═══════════════════════════════
+     RESPONSIVE
+  ═══════════════════════════════ */
+
+  @media (max-width: 1024px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 120px 40px 80px; justify-content: flex-end; min-height: 100vh; }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.8));
+      z-index: 1;
+    }
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .products-grid .product-card:first-child { grid-row: span 1; }
+    .about-section { grid-template-columns: 1fr; gap: 60px; }
+    .collections-row { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .about-story { grid-template-columns: 1fr; }
+    .story-visual { display: none; }
+    .story-content { padding-top: 0; }
+    .team-grid { grid-template-columns: repeat(2, 1fr); }
+    .contact-layout { grid-template-columns: 1fr; }
+    .section { padding: 80px 40px; }
+    .newsletter { margin: 0 40px 80px; padding: 60px 40px; }
+    .collections-strip { padding: 0 40px 80px; }
+    .filter-bar { padding: 32px 40px; flex-direction: column; gap: 20px; align-items: flex-start; }
+    .products-full { padding: 40px; grid-template-columns: repeat(2, 1fr); }
+    .about-story { padding: 80px 40px; }
+    .team-section { padding: 80px 40px; }
+    .contact-layout { padding: 80px 40px; }
+    footer { padding: 60px 40px 30px; }
+    nav { padding: 20px 40px; }
+  }
+
+  @media (max-width: 768px) {
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    nav { padding: 20px 24px; }
+    .hero-left { padding: 100px 24px 60px; }
+    .hero-title { font-size: 48px; }
+    .hero-actions { flex-direction: column; align-items: flex-start; }
+    .btn-primary, .btn-ghost { width: 100%; justify-content: center; }
+    .section { padding: 60px 24px; }
+    .section-header { flex-direction: column; align-items: flex-start; gap: 20px; }
+    .products-grid { grid-template-columns: 1fr; }
+    .collections-row { grid-template-columns: 1fr 1fr; }
+    .newsletter { margin: 0 24px 60px; padding: 40px 24px; }
+    .newsletter-form { flex-direction: column; }
+    .newsletter-input, .newsletter-btn { width: 100%; }
+    .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+    .stats { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .stat-num { font-size: 32px; }
+    .about-section { padding: 60px 24px; }
+    .collections-strip { padding: 0 24px 60px; }
+    .filter-bar { padding: 24px; }
+    .filters { flex-wrap: wrap; }
+    .products-full { padding: 24px; grid-template-columns: 1fr 1fr; gap: 2px; }
+    .team-grid { grid-template-columns: 1fr 1fr; }
+    .story-values { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .contact-layout { padding: 60px 24px; gap: 40px; }
+    .team-section { padding: 60px 24px; }
+    footer { padding: 48px 24px 24px; }
+    .float-wa { bottom: 24px; left: 24px; width: 52px; height: 52px; }
+    .mobile-close { left: 24px; }
+  }
+
+  @media (max-width: 480px) {
+    .collections-row { grid-template-columns: 1fr; }
+    .products-full { grid-template-columns: 1fr; }
+    .team-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Floating WhatsApp -->
+<a href="https://wa.me/201000000000" target="_blank" class="float-wa" title="تواصل عبر واتساب">
+  <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="nav-logo" onclick="showPage('home')">M<span>R</span></div>
+  <ul class="nav-links">
+    <li><a onclick="showPage('home')" class="active" id="nav-home">الرئيسية</a></li>
+    <li><a onclick="showPage('products')" id="nav-products">المنتجات</a></li>
+    <li><a onclick="showPage('about')" id="nav-about">من نحن</a></li>
+    <li><a onclick="showPage('contact')" id="nav-contact">تواصل</a></li>
+  </ul>
+  <button class="nav-cta" onclick="showPage('products')">تسوق الآن</button>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="toggleMenu()">✕</button>
+  <a onclick="showPage('home'); toggleMenu()">الرئيسية</a>
+  <a onclick="showPage('products'); toggleMenu()">المنتجات</a>
+  <a onclick="showPage('about'); toggleMenu()">من نحن</a>
+  <a onclick="showPage('contact'); toggleMenu()">تواصل معنا</a>
+</div>
+
+<!-- ═══════════════════════════════
+     HOME PAGE
+═══════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <p class="hero-eyebrow">كولكشن 2025 ← الآن متاح</p>
+      <h1 class="hero-title">
+        الأناقة<br>
+        <em>فن</em><br>
+        لا يُقلَّد
+      </h1>
+      <p class="hero-sub">براند مصري للملابس العصرية — نصنع قطعاً تُعبّر عن شخصيتك وتدوم أكثر من الموضة.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="showPage('products')">
+          اكتشف الكولكشن
+          <span>→</span>
+        </button>
+        <button class="btn-ghost" onclick="showPage('about')">
+          قصتنا
+        </button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-img-wrap">
+        <div style="width:100%;height:100%;background:linear-gradient(145deg,#1a1a1a 0%,#252520 100%);display:flex;align-items:center;justify-content:center;">
+          <svg width="220" height="300" viewBox="0 0 220 300" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:0.2">
+            <rect x="60" y="20" width="100" height="260" rx="4" fill="#c9a84c"/>
+            <rect x="20" y="60" width="60" height="80" rx="4" fill="#c9a84c" opacity="0.5"/>
+            <rect x="140" y="60" width="60" height="80" rx="4" fill="#c9a84c" opacity="0.5"/>
+            <circle cx="110" cy="50" r="30" fill="#c9a84c" opacity="0.3"/>
+          </svg>
+        </div>
+        <div class="hero-img-overlay"></div>
+        <div class="hero-number">01</div>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>مرر للأسفل</span>
+      <div class="hero-scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee">
+      <span>NOIR FASHION</span><span class="dot">✦</span>
+      <span>كولكشن 2025</span><span class="dot">✦</span>
+      <span>صنع بعناية</span><span class="dot">✦</span>
+      <span>أناقة لا تنتهي</span><span class="dot">✦</span>
+      <span>NOIR FASHION</span><span class="dot">✦</span>
+      <span>كولكشن 2025</span><span class="dot">✦</span>
+      <span>صنع بعناية</span><span class="dot">✦</span>
+      <span>أناقة لا تنتهي</span><span class="dot">✦</span>
+      <span>NOIR FASHION</span><span class="dot">✦</span>
+      <span>كولكشن 2025</span><span class="dot">✦</span>
+      <span>صنع بعناية</span><span class="dot">✦</span>
+      <span>أناقة لا تنتهي</span><span class="dot">✦</span>
+    </div>
+  </div>
+
+  <!-- FEATURED PRODUCTS -->
+  <section class="section">
+    <div class="section-header reveal">
+      <div>
+        <p class="section-label">✦ المختارات</p>
+        <h2 class="section-title">أحدث <em>القطع</em></h2>
+      </div>
+      <a class="view-all" onclick="showPage('products')">عرض الكل ←</a>
+    </div>
+    <div class="products-grid reveal">
+      <!-- Card 1 (large) -->
+      <div class="product-card">
+        <div class="product-placeholder" style="height:100%;min-height:500px;" data-icon="👗">
+          <div style="position:absolute;inset:0;background:linear-gradient(145deg,#1e1e1e,#2a2a2a);display:flex;align-items:center;justify-content:center;">
+            <svg width="100" height="140" viewBox="0 0 100 140" fill="none" style="opacity:0.15"><path d="M30 10 L10 40 L25 40 L25 130 L75 130 L75 40 L90 40 L70 10 Q50 20 30 10Z" fill="#c9a84c"/></svg>
+          </div>
+        </div>
+        <div class="product-badge">NEW</div>
+        <div class="product-overlay">
+          <p class="product-name">فستان أوبرا</p>
+          <p class="product-price">1,850 جنيه</p>
+        </div>
+      </div>
+      <!-- Card 2 -->
+      <div class="product-card">
+        <div class="product-placeholder" style="aspect-ratio:3/4;" data-icon="🧥">
+          <div style="position:absolute;inset:0;background:linear-gradient(145deg,#252520,#1a1a18);display:flex;align-items:center;justify-content:center;">
+            <svg width="80" height="110" viewBox="0 0 80 110" fill="none" style="opacity:0.15"><path d="M10 10 L5 40 L20 40 L20 100 L60 100 L60 40 L75 40 L70 10 L55 20 L40 15 L25 20 Z" fill="#c9a84c"/></svg>
+          </div>
+        </div>
+        <div class="product-overlay">
+          <p class="product-name">جاكيت كلاسيك</p>
+          <p class="product-price">2,400 جنيه</p>
+        </div>
+      </div>
+      <!-- Card 3 -->
+      <div class="product-card">
+        <div class="product-placeholder" style="aspect-ratio:3/4;" data-icon="👔">
+          <div style="position:absolute;inset:0;background:linear-gradient(145deg,#222,#1c1c1c);display:flex;align-items:center;justify-content:center;">
+            <svg width="70" height="100" viewBox="0 0 70 100" fill="none" style="opacity:0.15"><rect x="15" y="10" width="40" height="80" rx="3" fill="#c9a84c"/><path d="M25 10 L35 30 L45 10" stroke="#c9a84c" stroke-width="3" fill="none"/></svg>
+          </div>
+        </div>
+        <div class="product-badge" style="background:#1e1e1e;color:var(--gold);border:1px solid var(--gold);">-20%</div>
+        <div class="product-overlay">
+          <p class="product-name">قميص بريميم</p>
+          <p class="product-price">750 جنيه</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT SNIPPET -->
+  <div class="about-section reveal">
+    <div class="about-visual">
+      <div class="about-img-main">
+        <div style="position:absolute;inset:0;background:linear-gradient(145deg,#1e1e1e,#252520);display:flex;align-items:center;justify-content:center;">
+          <svg width="120" height="160" viewBox="0 0 120 160" fill="none" style="opacity:0.15"><circle cx="60" cy="40" r="25" fill="#c9a84c"/><path d="M20 70 Q20 50 60 50 Q100 50 100 70 L100 150 L20 150 Z" fill="#c9a84c"/></svg>
+        </div>
+      </div>
+      <div class="about-img-accent">
+        <span class="big-num">5+</span>
+        <span class="big-label">سنوات خبرة</span>
+      </div>
+    </div>
+    <div class="about-content">
+      <p class="section-label">✦ قصتنا</p>
+      <blockquote class="about-quote">
+        "نؤمن أن الملابس أكثر من قماش — إنها هوية."
+      </blockquote>
+      <p class="about-text">
+        NOIR بدأ كحلم صغير في 2019، واليوم أصبح وجهة من يبحث عن الجودة والأصالة في عالم الموضة المصرية. كل قطعة نصنعها تمر بعين دقيقة وإحساس حقيقي بالتفاصيل.
+      </p>
+      <div class="stats">
+        <div>
+          <p class="stat-num">12K+</p>
+          <p class="stat-label">عميل سعيد</p>
+        </div>
+        <div>
+          <p class="stat-num">200+</p>
+          <p class="stat-label">قطعة</p>
+        </div>
+        <div>
+          <p class="stat-num">4.9★</p>
+          <p class="stat-label">تقييم</p>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="showPage('about')">اعرف أكتر عننا →</button>
+    </div>
+  </div>
+
+  <!-- COLLECTIONS STRIP -->
+  <div class="collections-strip">
+    <div class="section-header reveal" style="margin-bottom:40px;">
+      <div>
+        <p class="section-label">✦ تصفح حسب</p>
+        <h2 class="section-title">الكاتيجوري</h2>
+      </div>
+    </div>
+    <div class="collections-row reveal">
+      <div class="collection-item" onclick="showPage('products')">
+        <div class="collection-thumb" style="background:linear-gradient(145deg,#1e1e1e,#2a2a20);display:flex;align-items:center;justify-content:center;font-size:70px;opacity:0.3;">👗</div>
+        <div class="collection-info">
+          <p class="collection-name">فساتين</p>
+          <p class="collection-count">24 قطعة</p>
+        </div>
+      </div>
+      <div class="collection-item" onclick="showPage('products')">
+        <div class="collection-thumb" style="background:linear-gradient(145deg,#1a1a1a,#252525);display:flex;align-items:center;justify-content:center;font-size:70px;opacity:0.3;">🧥</div>
+        <div class="collection-info">
+          <p class="collection-name">جاكيتات</p>
+          <p class="collection-count">18 قطعة</p>
+        </div>
+      </div>
+      <div class="collection-item" onclick="showPage('products')">
+        <div class="collection-thumb" style="background:linear-gradient(145deg,#222,#1c1c1c);display:flex;align-items:center;justify-content:center;font-size:70px;opacity:0.3;">👔</div>
+        <div class="collection-info">
+          <p class="collection-name">قمصان</p>
+          <p class="collection-count">32 قطعة</p>
+        </div>
+      </div>
+      <div class="collection-item" onclick="showPage('products')">
+        <div class="collection-thumb" style="background:linear-gradient(145deg,#1e1e1a,#28281e);display:flex;align-items:center;justify-content:center;font-size:70px;opacity:0.3;">👜</div>
+        <div class="collection-info">
+          <p class="collection-name">إكسسوار</p>
+          <p class="collection-count">15 قطعة</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEWSLETTER -->
+  <div class="newsletter reveal">
+    <p class="section-label" style="margin-bottom:12px;">✦ اشترك معنا</p>
+    <h2 class="newsletter-title">كن أول من يعرف</h2>
+    <p class="newsletter-sub">سبقوك 4,000+ شخص — اشترك وخد خصم 15% على أول طلب</p>
+    <div class="newsletter-form">
+      <input type="email" class="newsletter-input" placeholder="بريدك الإلكتروني...">
+      <button class="newsletter-btn" onclick="subscribeNewsletter(this)">اشترك</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">N<span>O</span>IR</div>
+        <p class="footer-tagline">براند مصري للملابس العصرية الفاخرة. نصنع قطعاً تُعبّر عن شخصيتك وتدوم أكثر من الموضة.</p>
+        <div class="social-links">
+          <a class="social-link" title="Instagram">📸</a>
+          <a class="social-link" title="TikTok">🎵</a>
+          <a class="social-link" title="Facebook">📘</a>
+          <a class="social-link" title="WhatsApp">💬</a>
+        </div>
+      </div>
+      <div>
+        <p class="footer-col-title">روابط سريعة</p>
+        <ul class="footer-links">
+          <li><a onclick="showPage('home')">الرئيسية</a></li>
+          <li><a onclick="showPage('products')">المنتجات</a></li>
+          <li><a onclick="showPage('about')">من نحن</a></li>
+          <li><a onclick="showPage('contact')">تواصل معنا</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">الكاتيجوري</p>
+        <ul class="footer-links">
+          <li><a onclick="showPage('products')">فساتين</a></li>
+          <li><a onclick="showPage('products')">جاكيتات</a></li>
+          <li><a onclick="showPage('products')">قمصان</a></li>
+          <li><a onclick="showPage('products')">إكسسوار</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">خدمة العملاء</p>
+        <ul class="footer-links">
+          <li><a>سياسة الإرجاع</a></li>
+          <li><a>الشحن والتوصيل</a></li>
+          <li><a>الأسئلة الشائعة</a></li>
+          <li><a onclick="showPage('contact')">تواصل معنا</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 NOIR Fashion. جميع الحقوق محفوظة.</p>
+      <p class="footer-copy" style="color:var(--smoke);">صُمم بـ ♥ في مصر</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════
+     PRODUCTS PAGE
+═══════════════════════════════ -->
+<div class="page" id="page-products">
+
+  <div class="page-hero" data-title="SHOP">
+    <p class="page-hero-label">✦ كولكشن 2025</p>
+    <h1 class="page-hero-title">المنتجات</h1>
+  </div>
+
+  <div class="filter-bar">
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterProducts(this, 'all')">الكل</button>
+      <button class="filter-btn" onclick="filterProducts(this, 'فساتين')">فساتين</button>
+      <button class="filter-btn" onclick="filterProducts(this, 'جاكيتات')">جاكيتات</button>
+      <button class="filter-btn" onclick="filterProducts(this, 'قمصان')">قمصان</button>
+      <button class="filter-btn" onclick="filterProducts(this, 'إكسسوار')">إكسسوار</button>
+    </div>
+    <p class="products-count">عرض 9 من 89 منتج</p>
+  </div>
+
+  <div class="products-full" id="productsGrid">
+
+    <!-- Products will be rendered by JS -->
+
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">N<span>O</span>IR</div>
+        <p class="footer-tagline">براند مصري للملابس العصرية الفاخرة.</p>
+        <div class="social-links">
+          <a class="social-link">📸</a>
+          <a class="social-link">🎵</a>
+          <a class="social-link">📘</a>
+        </div>
+      </div>
+      <div>
+        <p class="footer-col-title">روابط سريعة</p>
+        <ul class="footer-links">
+          <li><a onclick="showPage('home')">الرئيسية</a></li>
+          <li><a onclick="showPage('about')">من نحن</a></li>
+          <li><a onclick="showPage('contact')">تواصل معنا</a></li>
+        </ul>
+      </div>
+      <div></div>
+      <div></div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 NOIR Fashion. جميع الحقوق محفوظة.</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════
+     ABOUT PAGE
+═══════════════════════════════ -->
+<div class="page" id="page-about">
+
+  <div class="page-hero" data-title="STORY">
+    <p class="page-hero-label">✦ هويتنا</p>
+    <h1 class="page-hero-title">من نحن</h1>
+  </div>
+
+  <div class="about-story">
+    <div class="story-visual">
+      <div class="story-main-img">
+        <span>✂️</span>
+      </div>
+      <div class="story-accent-box">
+        <span class="big-num">2019</span>
+        <span class="big-label">تأسس البراند</span>
+      </div>
+    </div>
+    <div class="story-content">
+      <p class="section-label">✦ البداية</p>
+      <h2 class="story-tagline">"من فكرة إلى براند يعرفه كل عاشق للموضة"</h2>
+      <p class="story-body">
+        بدأت قصة NOIR في 2019 من ورشة صغيرة في وسط القاهرة. كان الهدف بسيطاً: نصنع ملابس بجودة عالية تناسب الذوق المصري المعاصر، بسعر عادل.
+      </p>
+      <p class="story-body">
+        اليوم، NOIR أصبح وجهة لآلاف العملاء في مصر والخليج. كل قطعة تمر بـ 12 مرحلة تصنيع دقيقة قبل أن تصل إلى يدك.
+      </p>
+      <div class="story-values">
+        <div class="value-card">
+          <span class="value-icon">🎨</span>
+          <h3 class="value-title">تصميم أصيل</h3>
+          <p class="value-desc">كل تصميم يتولد من وحي الثقافة المحلية والتوجهات العالمية.</p>
+        </div>
+        <div class="value-card">
+          <span class="value-icon">🧵</span>
+          <h3 class="value-title">جودة لا تهادن</h3>
+          <p class="value-desc">أقمشة مختارة بعناية من أفضل الموردين المحليين والعالميين.</p>
+        </div>
+        <div class="value-card">
+          <span class="value-icon">🌿</span>
+          <h3 class="value-title">استدامة</h3>
+          <p class="value-desc">نؤمن بالإنتاج المسؤول وتقليل الهدر في كل مراحل التصنيع.</p>
+        </div>
+        <div class="value-card">
+          <span class="value-icon">❤️</span>
+          <h3 class="value-title">مجتمع أولاً</h3>
+          <p class="value-desc">عملاؤنا شركاء في رحلتنا — رأيكم يشكّل كل كولكشن جديد.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEAM -->
+  <div class="team-section">
+    <div class="section-header">
+      <div>
+        <p class="section-label">✦ الفريق</p>
+        <h2 class="section-title">الأشخاص <em>خلف</em> البراند</h2>
+      </div>
+    </div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-photo">
+          <span>👩‍🎨</span>
+        </div>
+        <div class="team-info">
+          <p class="team-name">ريم عادل</p>
+          <p class="team-role">المؤسسة والمصممة الرئيسية</p>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-photo">
+          <span>👨‍💼</span>
+        </div>
+        <div class="team-info">
+          <p class="team-name">كريم سامي</p>
+          <p class="team-role">مدير الإنتاج</p>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-photo">
+          <span>👩‍💻</span>
+        </div>
+        <div class="team-info">
+          <p class="team-name">نور خالد</p>
+          <p class="team-role">مديرة التسويق</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">N<span>O</span>IR</div>
+        <p class="footer-tagline">براند مصري للملابس العصرية الفاخرة.</p>
+      </div>
+      <div>
+        <p class="footer-col-title">روابط</p>
+        <ul class="footer-links">
+          <li><a onclick="showPage('home')">الرئيسية</a></li>
+          <li><a onclick="showPage('products')">المنتجات</a></li>
+          <li><a onclick="showPage('contact')">تواصل معنا</a></li>
+        </ul>
+      </div>
+      <div></div><div></div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 NOIR Fashion.</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════
+     CONTACT PAGE
+═══════════════════════════════ -->
+<div class="page" id="page-contact">
+
+  <div class="page-hero" data-title="CONTACT">
+    <p class="page-hero-label">✦ نحن هنا</p>
+    <h1 class="page-hero-title">تواصل معنا</h1>
+  </div>
+
+  <div class="contact-layout">
+    <div class="contact-info">
+      <h2 class="contact-intro">"يسعدنا نسمع منك في أي وقت"</h2>
+      <p class="contact-desc">سواء كان عندك سؤال عن منتج، أو طلب تعاون، أو مجرد بتحب تتكلم موضة — احنا هنا.</p>
+      
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <p class="contact-item-title">العنوان</p>
+            <p class="contact-item-val">شارع التحرير، وسط القاهرة<br>مصر، 11511</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <p class="contact-item-title">التليفون</p>
+            <p class="contact-item-val">01000000000</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <p class="contact-item-title">الإيميل</p>
+            <p class="contact-item-val">hello@noir-fashion.com</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <p class="contact-item-title">ساعات العمل</p>
+            <p class="contact-item-val">السبت – الخميس: 10ص – 8م</p>
+          </div>
+        </div>
+      </div>
+
+      <a href="https://wa.me/201000000000" target="_blank" class="whatsapp-btn">
+        <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        تواصل عبر واتساب
+      </a>
+    </div>
+
+    <div class="contact-form-wrap">
+      <h2 class="contact-form-title">ابعت رسالة</h2>
+      <div class="form-group">
+        <label class="form-label">الموضوع</label>
+        <select class="form-input form-select" id="contactSubject" style="cursor:pointer;">
+          <option>استفسار عن منتج</option>
+          <option>طلب تعاون / كولاب</option>
+          <option>شكوى أو اقتراح</option>
+          <option>أخرى</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">الاسم</label>
+          <input type="text" class="form-input" id="contactName" placeholder="اسمك الكريم">
+        </div>
+        <div class="form-group">
+          <label class="form-label">رقم الهاتف</label>
+          <input type="tel" class="form-input" id="contactPhone" placeholder="01xxxxxxxxx">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">البريد الإلكتروني</label>
+        <input type="email" class="form-input" id="contactEmail" placeholder="example@email.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">رسالتك</label>
+        <textarea class="form-textarea" id="contactMsg" placeholder="اكتب رسالتك هنا..."></textarea>
+      </div>
+      <button class="form-submit" onclick="submitForm()">إرسال الرسالة ✦</button>
+      <div class="success-msg" id="successMsg">✅ تم إرسال رسالتك بنجاح! هنرد عليك خلال 24 ساعة.</div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">M<span>R</span></div>
+        <p class="footer-tagline">براند مصري للملابس العصرية الفاخرة.</p>
+      </div>
+      <div>
+        <p class="footer-col-title">روابط</p>
+        <ul class="footer-links">
+          <li><a onclick="showPage('home')">الرئيسية</a></li>
+          <li><a onclick="showPage('products')">المنتجات</a></li>
+          <li><a onclick="showPage('about')">من نحن</a></li>
+        </ul>
+      </div>
+      <div></div><div></div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 NOIR Fashion.</p>
+    </div>
+  </footer>
+</div>
+
+<script>
+// ─── CURSOR ───
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+document.addEventListener('mousemove', e => {
+  mouseX = e.clientX; mouseY = e.clientY;
+  cursor.style.left = mouseX + 'px';
+  cursor.style.top = mouseY + 'px';
+});
+
+function animateRing() {
+  ringX += (mouseX - ringX) * 0.12;
+  ringY += (mouseY - ringY) * 0.12;
+  ring.style.left = ringX + 'px';
+  ring.style.top = ringY + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+document.querySelectorAll('a, button, .product-card, .collection-item, .filter-btn').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.width = '6px'; cursor.style.height = '6px';
+    ring.style.width = '52px'; ring.style.height = '52px';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.width = '10px'; cursor.style.height = '10px';
+    ring.style.width = '36px'; ring.style.height = '36px';
+  });
+});
+
+// ─── PRODUCTS DATA ───
+const products = [
+  { name: 'فستان أوبرا', cat: 'فساتين', desc: 'قماش ساتان فاخر، قصة A-line أنيقة', price: '1,850', old: '2,200', icon: '👗', badge: 'NEW', bg: '#1e1e1e' },
+  { name: 'جاكيت كلاسيك', cat: 'جاكيتات', desc: 'كاشمير 100%، بطانة مخصصة', price: '2,400', old: null, icon: '🧥', badge: null, bg: '#1a1a1a' },
+  { name: 'قميص بريميم', cat: 'قمصان', desc: 'قطن مصري خالص، مقاسات متعددة', price: '750', old: '940', icon: '👔', badge: '-20%', bg: '#222' },
+  { name: 'فستان صيفي', cat: 'فساتين', desc: 'تصميم خفيف مناسب للصيف', price: '1,200', old: null, icon: '👗', badge: null, bg: '#1e201a' },
+  { name: 'بليزر رسمي', cat: 'جاكيتات', desc: 'للمناسبات الرسمية والعمل', price: '3,200', old: null, icon: '🧥', badge: 'HOT', bg: '#1a1a1a' },
+  { name: 'قميص لينن', cat: 'قمصان', desc: 'لينن طبيعي، مريح في الصيف', price: '680', old: null, icon: '👕', badge: null, bg: '#201e1a' },
+  { name: 'حقيبة جلد', cat: 'إكسسوار', desc: 'جلد طبيعي، تصميم timeless', price: '1,500', old: '1,900', icon: '👜', badge: '-21%', bg: '#1c1a1a' },
+  { name: 'فستان سواريه', cat: 'فساتين', desc: 'مثالي للسهرات والمناسبات', price: '2,800', old: null, icon: '👗', badge: null, bg: '#1e1e22' },
+  { name: 'شال فاخر', cat: 'إكسسوار', desc: 'كاشمير ناعم، ألوان متعددة', price: '420', old: null, icon: '🧣', badge: null, bg: '#1a1c1a' },
+];
+
+let currentFilter = 'all';
+
+function renderProducts(filter) {
+  const grid = document.getElementById('productsGrid');
+  const filtered = filter === 'all' ? products : products.filter(p => p.cat === filter);
+  
+  grid.innerHTML = filtered.map(p => `
+    <div class="product-full-card">
+      <div class="prod-img-wrap">
+        <div class="prod-thumb" style="background:linear-gradient(145deg,${p.bg},#252525);">
+          <span>${p.icon}</span>
+        </div>
+        ${p.badge ? `<div class="product-badge" style="${p.badge.includes('%') ? 'background:var(--charcoal);color:var(--gold);border:1px solid var(--gold);' : ''}">${p.badge}</div>` : ''}
+        <button class="prod-quick" onclick="addToCart(this, '${p.name}')">أضف للسلة</button>
+      </div>
+      <div class="prod-info">
+        <p class="prod-cat">${p.cat}</p>
+        <p class="prod-name">${p.name}</p>
+        <p class="prod-desc">${p.desc}</p>
+        <div class="prod-price-row">
+          <div>
+            <span class="prod-price">${p.price} جنيه</span>
+            ${p.old ? `<span class="prod-old" style="margin-right:8px;">${p.old}</span>` : ''}
+          </div>
+          <button class="prod-wishlist" onclick="toggleWishlist(this)">♡</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterProducts(btn, filter) {
+  currentFilter = filter;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts(filter);
+  const filtered = filter === 'all' ? products : products.filter(p => p.cat === filter);
+  document.querySelector('.products-count').textContent = `عرض ${filtered.length} من ${products.length} منتج`;
+}
+
+function addToCart(btn, name) {
+  const orig = btn.textContent;
+  btn.textContent = '✓ تمت الإضافة';
+  btn.style.background = '#1a8a3a';
+  setTimeout(() => {
+    btn.textContent = orig;
+    btn.style.background = '';
+  }, 2000);
+}
+
+function toggleWishlist(btn) {
+  if (btn.textContent === '♡') {
+    btn.textContent = '♥';
+    btn.style.color = '#e63946';
+    btn.style.borderColor = '#e63946';
+  } else {
+    btn.textContent = '♡';
+    btn.style.color = '';
+    btn.style.borderColor = '';
+  }
+}
+
+// ─── PAGES ───
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  
+  document.getElementById('page-' + page).classList.add('active');
+  const navEl = document.getElementById('nav-' + page);
+  if (navEl) navEl.classList.add('active');
+  
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  if (page === 'products') renderProducts(currentFilter);
+  
+  setTimeout(initReveal, 100);
+}
+
+// ─── MOBILE MENU ───
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// ─── CONTACT FORM ───
+function submitForm() {
+  const name = document.getElementById('contactName').value.trim();
+  const msg = document.getElementById('contactMsg').value.trim();
+  
+  if (!name || !msg) {
+    alert('من فضلك اكتب اسمك ورسالتك على الأقل.');
+    return;
+  }
+  
+  const successMsg = document.getElementById('successMsg');
+  successMsg.style.display = 'block';
+  
+  document.getElementById('contactName').value = '';
+  document.getElementById('contactEmail').value = '';
+  document.getElementById('contactPhone').value = '';
+  document.getElementById('contactMsg').value = '';
+  
+  setTimeout(() => { successMsg.style.display = 'none'; }, 5000);
+}
+
+// ─── NEWSLETTER ───
+function subscribeNewsletter(btn) {
+  const input = btn.previousElementSibling;
+  if (!input.value.includes('@')) {
+    input.style.borderColor = '#e63946';
+    setTimeout(() => input.style.borderColor = '', 2000);
+    return;
+  }
+  btn.textContent = '✓ تم!';
+  btn.style.background = '#1a8a3a';
+  input.value = '';
+  setTimeout(() => {
+    btn.textContent = 'اشترك';
+    btn.style.background = '';
+  }, 3000);
+}
+
+// ─── SCROLL REVEAL ───
+function initReveal() {
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 100);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+}
+
+// ─── NAV ON SCROLL ───
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('mainNav');
+  if (window.scrollY > 80) {
+    nav.style.background = 'rgba(10,10,10,0.97)';
+    nav.style.boxShadow = '0 2px 40px rgba(0,0,0,0.5)';
+  } else {
+    nav.style.background = '';
+    nav.style.boxShadow = '';
+  }
+});
+
+// ─── INIT ───
+renderProducts('all');
+initReveal();
+</script>
+</body>
+</html>
